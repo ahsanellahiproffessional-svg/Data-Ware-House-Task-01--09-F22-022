@@ -1,0 +1,35 @@
+ShipmentID,ShipDate,DateKey,OriginRaw,DestRaw,OriginCityKey,DestCityKey,RouteKey,ModeKey,StatusRaw,StatusKey,WeightKG,FreightCostPKR
+MR-1001,2026-02-01,20260201,Karachi Port,Lahore Dry Port,1,3,1,1,Delivered,1,18000,142000
+MR-1002,2026-02-02,20260202,Port Qasim,Faisalabad Dry Port,1,7,2,1,Delivered,1,22500,171000
+MR-1003,2026-02-03,20260203,Karachi Port,Lahore Dry Port,1,3,1,1,In Transit,2,15000,119000
+MR-1004,2026-02-04,20260204,Gwadar Port,Quetta,2,6,3,1,Delivered,1,20000,188000
+MR-1005,2026-02-05,20260205,Port Qasim,Multan,1,4,4,1,Delivered,1,16500,128000
+MR-1006,2026-02-06,20260206,Karachi Port,Sialkot Dry Port,1,9,5,1,Delayed,3,19000,154000
+MR-1007,2026-02-07,20260207,Port Qasim,Lahore Dry Port,1,3,1,1,Delivered,1,14000,109000
+MR-1008,2026-02-09,20260209,Karachi Port,Peshawar,1,10,6,1,In Transit,2,21000,197000
+MR-1009,2026-02-10,20260210,Gwadar Port,Karachi Cantt,2,1,7,1,Delivered,1,17500,98000
+MR-1010,2026-02-11,20260211,Port Qasim,Islamabad Dry Port,1,5,8,1,Delivered,1,15500,139000
+MR-1011,2026-02-12,20260212,Karachi Port,Hyderabad,1,11,9,1,In Transit,2,13500,61000
+MR-1012,2026-02-13,20260213,Port Qasim,Lahore Dry Port,1,3,1,1,Delivered,1,14000,112000
+RL-45012,2026-02-03,20260203,Karachi Cantt,Lahore,1,3,1,2,Delivered,1,32500,285000
+RL-45013,2026-02-03,20260203,Karachi Cantt,Rawalpindi,1,8,10,2,Delivered,1,28750,301000
+RL-45014,2026-02-04,20260204,Pipri Marshalling Yard,Faisalabad,1,7,2,2,In Transit,2,30000,262000
+RL-45015,2026-02-05,20260205,Karachi Cantt,Multan,1,4,4,2,Delivered,1,26500,198000
+RL-45016,2026-02-06,20260206,Pipri Marshalling Yard,Lahore,1,3,1,2,Delayed,3,31250,276000
+RL-45017,2026-02-07,20260207,Karachi Cantt,Peshawar Cantt,1,10,6,2,Delivered,1,29000,334000
+RL-45018,2026-02-09,20260209,Pipri Marshalling Yard,Rawalpindi,1,8,10,2,Delayed,3,27500,289000
+RL-45019,2026-02-10,20260210,Karachi Cantt,Lahore,1,3,1,2,Delivered,1,33000,291000
+RL-45020,2026-02-11,20260211,Karachi Cantt,Sukkur,1,12,11,2,In Transit,2,28250,142000
+RL-45021,2026-02-12,20260212,Pipri Marshalling Yard,Multan,1,4,4,2,Delivered,1,28500,207000
+RD-501,2026-02-02,20260202,Lahore,Islamabad,3,5,12,3,Delivered,1,6500,58000
+RD-502,2026-02-02,20260202,Karachi,Hyderabad,1,11,9,3,Delivered,1,7200,41000
+RD-503,2026-02-03,20260203,Lahore,Faisalabad,3,7,13,3,In Transit,2,5800,32000
+RD-504,2026-02-04,20260204,Multan,Lahore,4,3,14,3,Delivered,1,6900,61000
+RD-505,2026-02-05,20260205,Islamabad,Peshawar,5,10,15,3,Delivered,1,6100,47000
+RD-506,2026-02-06,20260206,Karachi,Sukkur,1,12,11,3,Delayed,3,7400,83000
+RD-507,2026-02-07,20260207,Lahore,Sialkot,3,9,16,3,Delivered,1,5900,39000
+RD-508,2026-02-09,20260209,Quetta,Karachi,6,1,17,3,In Transit,2,6600,92000
+RD-509,2026-02-10,20260210,Faisalabad,Multan,7,4,18,3,Delivered,1,6200,44000
+RD-510,2026-02-11,20260211,Lahore,Gujranwala,3,13,19,3,Delivered,1,7000,27000
+RD-511,2026-02-12,20260212,Karachi,Hyderabad,1,11,9,3,In Transit,2,5500,36000
+RD-512,2026-02-13,20260213,Rawalpindi,Abbottabad,8,14,20,3,Delivered,1,5800,45000

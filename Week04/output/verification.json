@@ -1,0 +1,173 @@
+{
+  "student": "Ahsan Ellahi",
+  "roll_number": "F22-022",
+  "verdict": "Flatten - keep Province and Region as columns on DimCity",
+  "hop_count": {
+    "star_total": 11,
+    "snowflake_total": 16,
+    "extra_joins": 5,
+    "questions_changed": 4
+  },
+  "dim_country_rows_excluding_unknown": 1,
+  "dim_province_rows_excluding_unknown": 5,
+  "storage_constants": {
+    "raw_bytes_at_15_rows": 422,
+    "dictionary_bytes": 162,
+    "dim_province_bytes": 232,
+    "per_row_saving_once_encoded_bytes": 4
+  },
+  "storage_rows": [
+    {
+      "dim_city_rows": 15,
+      "flat_raw_bytes": 422,
+      "flat_encoded_bytes": 282,
+      "snowflaked_bytes": 292,
+      "saving_encoded_minus_snow_bytes": -10,
+      "snow_smaller": "NO - bigger!",
+      "fact_table_bytes": 60000,
+      "saving_as_percent_of_fact": -0.016666666666666666
+    },
+    {
+      "dim_city_rows": 1000,
+      "flat_raw_bytes": 28133,
+      "flat_encoded_bytes": 8162,
+      "snowflaked_bytes": 4232,
+      "saving_encoded_minus_snow_bytes": 3930,
+      "snow_smaller": "yes",
+      "fact_table_bytes": 4000000,
+      "saving_as_percent_of_fact": 0.09825
+    },
+    {
+      "dim_city_rows": 100000,
+      "flat_raw_bytes": 2813333,
+      "flat_encoded_bytes": 800162,
+      "snowflaked_bytes": 400232,
+      "saving_encoded_minus_snow_bytes": 399930,
+      "snow_smaller": "yes",
+      "fact_table_bytes": 400000000,
+      "saving_as_percent_of_fact": 0.0999825
+    },
+    {
+      "dim_city_rows": 5000000,
+      "flat_raw_bytes": 140666667,
+      "flat_encoded_bytes": 40000162,
+      "snowflaked_bytes": 20000232,
+      "saving_encoded_minus_snow_bytes": 19999930,
+      "snow_smaller": "yes",
+      "fact_table_bytes": 20000000000,
+      "saving_as_percent_of_fact": 0.09999965
+    },
+    {
+      "dim_city_rows": 50000000,
+      "flat_raw_bytes": 1406666667,
+      "flat_encoded_bytes": 400000162,
+      "snowflaked_bytes": 200000232,
+      "saving_encoded_minus_snow_bytes": 199999930,
+      "snow_smaller": "yes",
+      "fact_table_bytes": 200000000000,
+      "saving_as_percent_of_fact": 0.099999965
+    }
+  ],
+  "saving_at_15_rows_bytes": -10,
+  "saving_at_50m_rows_percent_of_fact": 0.099999965,
+  "fact_rows": 34,
+  "total_weight_kg": 578650,
+  "total_freight_pkr": 4808000,
+  "cost_per_kg": 8.309,
+  "origin_province_totals_kg": {
+    "Sindh": 484350,
+    "Punjab": 44100,
+    "Balochistan": 44100,
+    "Khyber Pakhtunkhwa": 0,
+    "Islamabad ICT": 6100
+  },
+  "destination_province_totals_kg": {
+    "Sindh": 85950,
+    "Punjab": 388800,
+    "Balochistan": 20000,
+    "Khyber Pakhtunkhwa": 61900,
+    "Islamabad ICT": 22000
+  },
+  "snowflake_matches_supplied_check_files": true,
+  "checks_passing": "13 / 13",
+  "checks": [
+    {
+      "check": "Relationships in the model",
+      "expected": 6,
+      "actual": 6,
+      "result": "pass"
+    },
+    {
+      "check": "Relationships with cardinality * : 1",
+      "expected": 6,
+      "actual": 6,
+      "result": "pass"
+    },
+    {
+      "check": "Relationships with cross-filter Single",
+      "expected": 6,
+      "actual": 6,
+      "result": "pass"
+    },
+    {
+      "check": "Active relationships",
+      "expected": 5,
+      "actual": 5,
+      "result": "pass"
+    },
+    {
+      "check": "Inactive relationships",
+      "expected": 1,
+      "actual": 1,
+      "result": "pass"
+    },
+    {
+      "check": "Rows in FactShipment",
+      "expected": 34,
+      "actual": 34,
+      "result": "pass"
+    },
+    {
+      "check": "SUM of WeightKG",
+      "expected": 578650,
+      "actual": 578650,
+      "result": "pass"
+    },
+    {
+      "check": "SUM of FreightCostPKR",
+      "expected": 4808000,
+      "actual": 4808000,
+      "result": "pass"
+    },
+    {
+      "check": "Blank rows across all five dimensions",
+      "expected": 0,
+      "actual": 0,
+      "result": "pass"
+    },
+    {
+      "check": "Distinct origin provinces in the fact",
+      "expected": 4,
+      "actual": 4,
+      "result": "pass"
+    },
+    {
+      "check": "WeightKG for Sindh origins",
+      "expected": 484350,
+      "actual": 484350,
+      "result": "pass"
+    },
+    {
+      "check": "WeightKG for Punjab origins",
+      "expected": 44100,
+      "actual": 44100,
+      "result": "pass"
+    },
+    {
+      "check": "WeightKG for Balochistan origins",
+      "expected": 44100,
+      "actual": 44100,
+      "result": "pass"
+    }
+  ]
+}

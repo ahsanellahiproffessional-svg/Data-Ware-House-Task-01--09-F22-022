@@ -1,0 +1,108 @@
+# Week 9 — the semantic layer contract.
+#
+# This file is the only place a measure is defined. The engine reads it; the
+# planner is shown it; nothing recomputes a measure anywhere else. An
+# identical copy sits in data/measures.yaml because the given engine loads
+# the contract from the data directory; the two copies must not diverge.
+
+total_kg:
+  expr:   SUM(WeightKG)
+  kind:   additive
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimStatus, DimDate, DimCity, DimCustomer]
+  joins:  LEFT
+  floor:  1
+  unit:   kilograms
+  owner:  Head of Freight Operations
+
+total_cost:
+  expr:   SUM(FreightCostPKR)
+  kind:   additive
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimStatus, DimDate, DimCity, DimCustomer]
+  joins:  LEFT
+  floor:  1
+  unit:   PKR
+  owner:  Finance
+  note:   >
+    Three March rows carry a negative value. They are credit notes against
+    real freight, not faults, and they stay in. Dropping them moves cost per
+    kilogram from 8.3820 to 8.4142.
+
+cost_per_kg:
+  expr:   SUM(FreightCostPKR) / SUM(WeightKG)
+  kind:   ratio
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimStatus, DimDate, DimCity, DimCustomer]
+  joins:  LEFT
+  floor:  10
+  unit:   PKR per kilogram
+  owner:  Head of Freight Operations
+  target: 8.31
+  amber:  8.35
+  red:    8.40
+  note:   >
+    SUM over SUM. The mean of each row's own ratio is 7.7456 for March — the
+    same shape of arithmetic, a different question, and a 7.6% error. The
+    floor of 10 shipments per group is enforced by the engine, not requested
+    in a prompt.
+
+shipment_count:
+  expr:   COUNT(ShipmentKey)
+  kind:   additive
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimStatus, DimDate, DimCity, DimCustomer]
+  joins:  LEFT
+  floor:  1
+  unit:   shipments
+  owner:  Head of Freight Operations
+  note:   >
+    One fact row is one shipment, so a credit-note row still counts as a
+    shipment: the negative amount reverses money, it does not un-ship the
+    freight. Excluding credit notes would make shipment_count disagree with
+    the row count every other measure is computed over.
+
+delayed_rate:
+  expr:   COUNT(StatusName = 'Delayed') / COUNT(*)
+  kind:   ratio
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimDate, DimCity, DimCustomer]
+  joins:  LEFT
+  floor:  10
+  unit:   percent of shipments
+  owner:  Head of Freight Operations
+  denominator: rows
+  note:   >
+    DENOMINATOR DECLARED: rows, not kilograms. The denominator is every
+    shipment row in the slice, including the rows whose status is the
+    Unknown member (StatusKey = -1): an unrecognised status is not a delay,
+    so it never enters the numerator, but the shipment happened, so it stays
+    in the denominator. On March this gives 125 / 1,200 = 10.4167%. Over
+    kilograms the same slice gives 9.8181%; that is a different measure
+    (share of freight delayed, not share of shipments delayed) and it is not
+    the one published here. Grouping by DimStatus is not allowed: a delayed
+    rate inside the Delayed group is 100% by construction and says nothing.
+
+unknown_key_rate:
+  expr:   COUNT(RouteKey = -1 OR StatusKey = -1) / COUNT(*)
+  kind:   ratio
+  grain:  shipment
+  by:     [DimMode, DimDate, DimCity, DimCustomer]
+  joins:  LEFT
+  floor:  1
+  unit:   percent of shipments
+  owner:  Head of Freight Operations
+  denominator: rows
+  note:   >
+    A row the warehouse cannot attribute on either the lane axis
+    (RouteKey = -1) or the status axis (StatusKey = -1) is counted ONCE,
+    however many of its keys are unknown: the measure answers "how much of
+    this slice can we not describe?", not "how many description failures are
+    there?". In March the two axes do not overlap (14 lane rows, 7 status
+    rows, 0 rows with both), so the rate is 21 / 1,200 = 1.7500%. The axes
+    are still reported separately in the coverage block, because adding them
+    into one number for diagnosis would describe neither failure. Customer
+    attribution is deliberately not an axis of this measure: in February
+    every row carries CustomerKey = -1, which is a missing feed, not a
+    data-quality rate, and the validator refuses customer questions about
+    February outright (rule R6).

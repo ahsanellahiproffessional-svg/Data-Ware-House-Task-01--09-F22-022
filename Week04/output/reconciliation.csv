@@ -1,0 +1,14 @@
+check,expected,actual,result
+Relationships in the model,6,6,pass
+Relationships with cardinality * : 1,6,6,pass
+Relationships with cross-filter Single,6,6,pass
+Active relationships,5,5,pass
+Inactive relationships,1,1,pass
+Rows in FactShipment,34,34,pass
+SUM of WeightKG,578650,578650,pass
+SUM of FreightCostPKR,4808000,4808000,pass
+Blank rows across all five dimensions,0,0,pass
+Distinct origin provinces in the fact,4,4,pass
+WeightKG for Sindh origins,484350,484350,pass
+WeightKG for Punjab origins,44100,44100,pass
+WeightKG for Balochistan origins,44100,44100,pass

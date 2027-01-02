@@ -1,0 +1,24 @@
+RawLocationString,ConformedCityName,Province,Region,IsPortCity,FacilityType
+Karachi Port,Karachi,Sindh,South,Yes,Sea Port + Rail Hub
+Port Qasim,Karachi,Sindh,South,Yes,Sea Port + Rail Hub
+Gwadar Port,Gwadar,Balochistan,South,Yes,Sea Port
+Karachi Cantt,Karachi,Sindh,South,Yes,Sea Port + Rail Hub
+Pipri Marshalling Yard,Karachi,Sindh,South,Yes,Sea Port + Rail Hub
+Lahore,Lahore,Punjab,North,No,Dry Port
+Karachi,Karachi,Sindh,South,Yes,Sea Port + Rail Hub
+Multan,Multan,Punjab,Central,No,Inland Depot
+Islamabad,Islamabad,Islamabad ICT,North,No,Dry Port
+Quetta,Quetta,Balochistan,West,No,Inland Depot
+Faisalabad,Faisalabad,Punjab,Central,No,Dry Port
+Rawalpindi,Rawalpindi,Punjab,North,No,Rail Hub
+Lahore Dry Port,Lahore,Punjab,North,No,Dry Port
+Faisalabad Dry Port,Faisalabad,Punjab,Central,No,Dry Port
+Sialkot Dry Port,Sialkot,Punjab,North,No,Dry Port
+Peshawar,Peshawar,Khyber Pakhtunkhwa,North,No,Inland Depot
+Islamabad Dry Port,Islamabad,Islamabad ICT,North,No,Dry Port
+Hyderabad,Hyderabad,Sindh,South,No,Inland Depot
+Peshawar Cantt,Peshawar,Khyber Pakhtunkhwa,North,No,Inland Depot
+Sukkur,Sukkur,Sindh,Central,No,Inland Depot
+Sialkot,Sialkot,Punjab,North,No,Dry Port
+Gujranwala,Gujranwala,Punjab,North,No,Inland Depot
+Abbottabad,Abbottabad,Khyber Pakhtunkhwa,North,No,Inland Depot

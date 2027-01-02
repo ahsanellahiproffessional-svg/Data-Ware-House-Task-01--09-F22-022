@@ -1,0 +1,9 @@
+question,dimensions_touched,star_joins,snowflake_joins,changed
+Total weight by month,DimDate,1,1,no
+Total weight by origin city,DimCity,1,1,no
+Total weight by province,DimCity (origin role),1,2,YES
+Total weight by country,DimCity (origin role),1,3,YES
+"Total cost by province, by month","DimCity (origin role), DimDate",2,3,YES
+Total weight by mode and status,"DimMode, DimStatus",2,2,no
+Cost per kg by corridor,DimRoute,1,1,no
+"Weight by destination province, by mode","DimCity (destination role), DimMode",2,3,YES

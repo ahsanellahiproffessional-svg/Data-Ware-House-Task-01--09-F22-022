@@ -1,0 +1,38 @@
+OrderID,Branch,Date,Product,Category,Qty,Amount
+1001,Lahore Gulberg,12/09/2026,Cola 1.5L,Beverages,2.0,360.0
+1002,Lahore Gulberg,2026-09-12,Cola 1.5L,Beverages,1.0,180.0
+1003,Karachi Clifton,09-12-2026,Cola 1.5L,Beverages,3.0,540.0
+1004,Islamabad F-7,12 Sep 26,Masala Chips 50g,Snacks,4.0,200.0
+1005,Karachi Clifton,12/09/2026,Fresh Milk 1L,Dairy,2.0,440.0
+1006,Lahore Gulberg,2026-09-12,Basmati Rice 5kg,Grocery,1.0,2450.0
+1007,Islamabad F-7,12/09/2026,LED Bulb 12W,Electrical,-1.0,-350.0
+1008,Lahore Gulberg,12/09/2026,Cola 1.5L,Beverages,2.0,360.0
+1009,Islamabad F-7,2026/09/12,Yogurt 500g,Dairy,3.0,510.0
+1010,Lahore Gulberg,2026-09-12,Orange Juice 1L,Beverages,1.0,320.0
+1011,Lahore Gulberg,12/09/2026,LED Bulb 12W,Electrical,1.0,350.0
+1012,Islamabad F-7,2026-09-12,Salted Biscuits Pack,Snacks,5.0,600.0
+1013,Lahore Gulberg,12 Sep 26,Cooking Oil 5L,Grocery,5.0,9450.0
+1014,Karachi Clifton,12/09/2026,Masala Chips 50g,Snacks,2.0,100.0
+1015,Islamabad F-7,09-12-2026,Orange Juice 1L,Beverages,3.0,960.0
+1016,Karachi Clifton,12/09/2026,LED Bulb 12W,Electronics,1.0,350.0
+1017,Lahore Gulberg,09-12-2026,Salted Biscuits Pack,Snacks,1.0,120.0
+1018,Karachi Clifton,2026-09-12,Orange Juice 1L,Beverages,4.0,1280.0
+1019,Islamabad F-7,12/09/2026,Salted Biscuits Pack,Snacks,3.0,360.0
+1020,Islamabad F-7,2026/09/12,Masala Chips 50g,Snacks,4.0,200.0
+1021,Karachi Clifton,12 Sep 26,Cola 1.5L,Beverages,2.0,360.0
+1022,Karachi Clifton,2026-09-12,Salted Biscuits Pack,Snacks,5.0,600.0
+1023,Islamabad F-7,2026/09/12,Cooking Oil 5L,Grocery,2.0,3780.0
+1024,Islamabad F-7,12 Sep 26,Basmati Rice 5kg,Grocery,3.0,7350.0
+1025,Islamabad F-7,12 Sep 26,Orange Juice 1L,Beverages,2.0,640.0
+1026,Islamabad F-7,12/09/2026,Basmati Rice 5kg,Grocery,5.0,12250.0
+1027,Lahore Gulberg,12 Sep 26,Yogurt 500g,Dairy,1.0,170.0
+1028,Lahore Gulberg,09-12-2026,LED Bulb 12W,Electrical,2.0,700.0
+1029,Islamabad F-7,12/09/2026,Yogurt 500g,Dairy,2.0,340.0
+1030,Karachi Clifton,2026-09-12,Cola 1.5L,Beverages,1.0,180.0
+1031,Lahore Gulberg,2026/09/12,Orange Juice 1L,Beverages,1.0,320.0
+1032,Islamabad F-7,12 Sep 26,Cooking Oil 5L,Grocery,5.0,9450.0
+1033,Islamabad F-7,09-12-2026,Fresh Milk 1L,Dairy,4.0,880.0
+1034,Karachi Clifton,12/09/2026,Orange Juice 1L,Beverages,2.0,640.0
+1035,Lahore Gulberg,2026-09-12,Cola 1.5L,Beverages,1.0,180.0
+1036,Karachi Clifton,12 Sep 26,Yogurt 500g,Dairy,1.0,170.0
+1037,Lahore Gulberg,12/09/2026,Cooking Oil 5L,Grocery,2.0,3780.0

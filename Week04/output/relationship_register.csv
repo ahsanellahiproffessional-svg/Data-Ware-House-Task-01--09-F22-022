@@ -1,0 +1,7 @@
+one_side,many_side,cardinality,cross_filter,active,why
+DimDate[DateKey],FactShipment[DateKey],* : 1,Single,Yes,Only date relationship; time intelligence needs it active.
+DimCity[CityKey],FactShipment[OriginCityKey],* : 1,Single,Yes,Primary city role; province filters default to origin.
+DimCity[CityKey],FactShipment[DestCityKey],* : 1,Single,No,Second role on the same table; activated per measure with USERELATIONSHIP so only one active path exists.
+DimRoute[RouteKey],FactShipment[RouteKey],* : 1,Single,Yes,"Corridor and distance band describe the route, independently of the city dimension."
+DimMode[ModeKey],FactShipment[ModeKey],* : 1,Single,Yes,Mode slicers filter fact measures in one direction only.
+DimStatus[StatusKey],FactShipment[StatusKey],* : 1,Single,Yes,Delivery-state filtering; DisplayOrder controls visual sort.

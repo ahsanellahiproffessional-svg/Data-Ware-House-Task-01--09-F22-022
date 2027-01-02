@@ -1,0 +1,48 @@
+{
+  "messy_rows_raw": 38,
+  "messy_rows_cleaned": 37,
+  "distinct_branch_spellings_raw": 6,
+  "branches_cleaned": [
+    "Islamabad F-7",
+    "Karachi Clifton",
+    "Lahore Gulberg"
+  ],
+  "distinct_date_formats_examples": [
+    "09-12-2026",
+    "12 Sep 26",
+    "12/09/2026",
+    "2026-09-12",
+    "2026/09/12"
+  ],
+  "beverages_revenue_corrected_rs": 6320.0,
+  "beverages_rows": 13,
+  "beverages_naive_exact_label_only_rs": 6500.0,
+  "beverages_parsed_but_1008_uncorrected_rs": 9560.0,
+  "sales_rows": 480,
+  "products_rows": 15,
+  "regions_rows": 4,
+  "total_sales_rs": 3026990.0,
+  "by_region_rs": {
+    "South": 1118940.0,
+    "Central": 943410.0,
+    "North": 637340.0,
+    "West": 327300.0
+  },
+  "by_category_rs": {
+    "Electronics": 1762350.0,
+    "Grocery": 965460.0,
+    "Dairy": 157920.0,
+    "Beverages": 82340.0,
+    "Snacks": 58920.0
+  },
+  "category_sum_equals_total": true,
+  "region_sum_equals_total": true,
+  "sales_amount_equals_qty_x_unitprice_max_diff": 0.0,
+  "nulls_in_sales": 0,
+  "unresolved_product_ids": 0,
+  "unresolved_region_ids": 0,
+  "date_range": [
+    "2026-01-01",
+    "2026-06-30"
+  ]
+}

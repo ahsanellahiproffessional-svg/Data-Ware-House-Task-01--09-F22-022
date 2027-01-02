@@ -1,0 +1,113 @@
+{
+  "student": "Ahsan Ellahi",
+  "roll_number": "F22-022",
+  "grain": "One row per shipment leg dispatched by PakFreight.",
+  "raw_location_strings": 23,
+  "conformed_cities_excluding_unknown": 14,
+  "karachi_aliases": 5,
+  "raw_origin_destination_pairs": 30,
+  "conformed_routes_excluding_unknown": 20,
+  "dim_date_rows": 28,
+  "days_with_shipments": 12,
+  "quiet_days": 16,
+  "fact_rows": 34,
+  "total_weight_kg": 578650,
+  "total_freight_pkr": 4808000,
+  "cost_per_kg_ratio_of_sums": 8.309,
+  "cost_per_kg_average_of_ratios_wrong": 8.0604,
+  "origin_province_totals_kg": {
+    "Sindh": 484350,
+    "Punjab": 44100,
+    "Balochistan": 44100,
+    "Khyber Pakhtunkhwa": 0,
+    "Islamabad ICT": 6100
+  },
+  "destination_province_totals_kg": {
+    "Sindh": 85950,
+    "Punjab": 388800,
+    "Balochistan": 20000,
+    "Khyber Pakhtunkhwa": 61900,
+    "Islamabad ICT": 22000
+  },
+  "checks_passing": "13 / 13",
+  "checks": [
+    {
+      "check": "Row count of FactShipment",
+      "expected": 34,
+      "actual": 34,
+      "result": "pass"
+    },
+    {
+      "check": "Grand total, WeightKG",
+      "expected": 578650,
+      "actual": 578650,
+      "result": "pass"
+    },
+    {
+      "check": "Grand total, FreightCostPKR",
+      "expected": 4808000,
+      "actual": 4808000,
+      "result": "pass"
+    },
+    {
+      "check": "Shipment legs (SUM of Count)",
+      "expected": 34,
+      "actual": 34,
+      "result": "pass"
+    },
+    {
+      "check": "Distinct ShipmentID values",
+      "expected": 34,
+      "actual": 34,
+      "result": "pass"
+    },
+    {
+      "check": "Rows in DimCity (excluding Unknown)",
+      "expected": 14,
+      "actual": 14,
+      "result": "pass"
+    },
+    {
+      "check": "Rows in DimRoute (excluding Unknown)",
+      "expected": 20,
+      "actual": 20,
+      "result": "pass"
+    },
+    {
+      "check": "Rows in DimDate",
+      "expected": 28,
+      "actual": 28,
+      "result": "pass"
+    },
+    {
+      "check": "WeightKG for Sindh / Marine",
+      "expected": 169000,
+      "actual": 169000,
+      "result": "pass"
+    },
+    {
+      "check": "WeightKG for Punjab / Road",
+      "expected": 44100,
+      "actual": 44100,
+      "result": "pass"
+    },
+    {
+      "check": "WeightKG for Sindh, all modes",
+      "expected": 484350,
+      "actual": 484350,
+      "result": "pass"
+    },
+    {
+      "check": "Fact rows pointing at an Unknown key (-1)",
+      "expected": 0,
+      "actual": 0,
+      "result": "pass"
+    },
+    {
+      "check": "Cost per KG, grand total",
+      "expected": 8.31,
+      "actual": 8.31,
+      "result": "pass"
+    }
+  ]
+}

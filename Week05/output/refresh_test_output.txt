@@ -1,0 +1,17 @@
+PakFreight Week 5 ETL - Python track - Ahsan Ellahi (F22-022)
+landed per source (extract log): {'marine': 12, 'rail': 10, 'road': 15} total 37
+appended: 35  after dedup: 34
+T7 night 1: checks 1-5, 7, 8 asserted PASS
+  1 contract columns per query = 7
+  2 rail subtotal = 295,250 kg
+  3 distinct StatusRaw = 3 ['Delayed', 'Delivered', 'In Transit']
+  4 latest ShipDate = 2026-02-13 (all months = [2])
+  5 FactShipment rows = 34
+  6 rows routed to Unknown (-1 city key) = 0 []
+  7 SUM(WeightKG) = 578,650 kg
+  8 SUM(FreightCostPKR) = PKR 4,808,000
+  dimension rows (imported, not rebuilt): {'DimDate': 28, 'DimCity': 15, 'DimMode': 4, 'DimStatus': 4, 'DimRoute': 21}
+T7 Part B refresh test (night2): 6/6 PASS
+  rows = 35  SUM(WeightKG) = 584,950 kg  SUM(FreightCostPKR) = PKR 4,860,000
+  distinct StatusRaw = 3  Delayed rows = 5
+  rows routed to Unknown (-1 city key) = 1 ['Chaman Border']

@@ -1,0 +1,65 @@
+{
+  "raw_records": {
+    "Marine": 12,
+    "Rail": 10,
+    "Road": 15
+  },
+  "removed_road": [
+    [
+      "blank row (no trip_id, all fields empty)",
+      1
+    ],
+    [
+      "TOTAL row (83,000 kg summary, not a shipment)",
+      1
+    ],
+    [
+      "duplicate rd-505 (second identical copy)",
+      1
+    ]
+  ],
+  "loaded_rows": 34,
+  "columns": [
+    "ShipmentID",
+    "ShipDate",
+    "Origin",
+    "Destination",
+    "WeightKG",
+    "CostPKR",
+    "Status",
+    "SourceSystem"
+  ],
+  "total_weight_kg": 578650.0,
+  "weight_by_source_kg": {
+    "Marine": 206500.0,
+    "Rail": 295250.0,
+    "Road": 76900.0
+  },
+  "counts_by_status": {
+    "Delivered": 22,
+    "In Transit": 8,
+    "Delayed": 4
+  },
+  "distinct_status_values": [
+    "Delayed",
+    "Delivered",
+    "In Transit"
+  ],
+  "nulls": {
+    "ShipmentID": 0,
+    "ShipDate": 0,
+    "Origin": 0,
+    "Destination": 0,
+    "WeightKG": 0,
+    "CostPKR": 0,
+    "Status": 0,
+    "SourceSystem": 0
+  },
+  "duplicate_shipment_ids": 0,
+  "mr_1003_date": "2026-02-03",
+  "mr_1012_date": "2026-02-13",
+  "rl_45012_weight_kg": 32500.0,
+  "stovepipe_operations_kg": 661650.0,
+  "stovepipe_finance_kg": 283695.25,
+  "stovepipe_sales_kg": 584750.0
+}

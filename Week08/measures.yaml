@@ -1,0 +1,88 @@
+# Week 8 — the semantic layer contract (completed).
+#
+# This file is the single place where every measure is defined.
+# query_measure() in agent.py reads the `sql`, `detail`, `by`, `joins`,
+# `floor`, `target`, `amber` and `red` values from here on every call;
+# no measure formula is hard-coded in the agent.
+#
+# `joins: LEFT` is not a style preference — an INNER join to DimRoute
+# silently drops 14 rows and 195,150 kg. `floor` is not advice; it is
+# enforced inside query_measure(), and it is the reason the agent
+# declines to name a lane.
+
+cost_per_kg:
+  # SUM over SUM, never the mean of per-row ratios. Credit notes
+  # (negative FreightCostPKR) are real business and stay in.
+  sql:    1.0 * SUM(f.FreightCostPKR) / SUM(f.WeightKG)
+  detail:
+    total_kg:   SUM(f.WeightKG)
+    total_cost: SUM(f.FreightCostPKR)
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimDate, DimStatus]
+  joins:  LEFT
+  floor:  10
+  unit:   PKR per kilogram
+  owner:  Head of Freight Operations
+  target: 8.31
+  amber:  8.35
+  red:    8.40
+
+delayed_rate:
+  # Denominator is rows loaded. StatusKey -1 is NOT a delay; it is an
+  # unrecognised status, so only StatusKey = 3 (Delayed) counts.
+  sql:    100.0 * COUNT(CASE WHEN f.StatusKey = 3 THEN 1 END) / COUNT(*)
+  detail:
+    delayed_rows: COUNT(CASE WHEN f.StatusKey = 3 THEN 1 END)
+    loaded_rows:  COUNT(*)
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimDate, DimStatus]
+  joins:  LEFT
+  note:   "StatusKey -1 is NOT a delay. It is an unrecognised status."
+  unit:   percent
+  owner:  Head of Freight Operations
+  target: 10.00
+  amber:  10.25
+  red:    10.90
+
+unknown_key_rate:
+  # Counts once per shipment row, so a row with both RouteKey = -1 and
+  # StatusKey = -1 is never double-counted. March has 14 rows with
+  # RouteKey = -1 and 7 with StatusKey = -1 and 0 rows with both, so
+  # 21 distinct rows / 1,200 loaded = 1.7500%. The two axes are still
+  # reported separately in the exception report.
+  sql:    100.0 * COUNT(CASE WHEN f.RouteKey = -1 OR f.StatusKey = -1 THEN 1 END) / COUNT(*)
+  detail:
+    unknown_rows:        COUNT(CASE WHEN f.RouteKey = -1 OR f.StatusKey = -1 THEN 1 END)
+    route_unknown_rows:  COUNT(CASE WHEN f.RouteKey = -1 THEN 1 END)
+    status_unknown_rows: COUNT(CASE WHEN f.StatusKey = -1 THEN 1 END)
+    loaded_rows:         COUNT(*)
+  grain:  shipment
+  by:     [DimMode, DimRoute, DimDate, DimStatus]
+  joins:  LEFT
+  note:   "Counts once per shipment row so multiple unknown keys are never double-counted. March has 14 RouteKey = -1 and 7 StatusKey = -1 with 0 overlap (21 distinct rows / 1,200 = 1.7500%)."
+  unit:   percent
+  owner:  Data Engineering & Warehouse Ops
+  target: 1.00
+  amber:  1.10
+  red:    1.50
+
+load_reject_rate:
+  # Denominator is rows EXTRACTED (1,284), not rows loaded (1,200),
+  # and duplicates removed (60) are not rejects: 24 / 1,284 = 1.8692%.
+  # The ladder reconciles: 1,284 = 1,200 + 24 + 60.
+  sql:    100.0 * SUM(CASE WHEN Stage = 'rejected to the reject log' THEN Rows ELSE 0 END) / SUM(CASE WHEN Stage = 'extracted into staging' THEN Rows ELSE 0 END)
+  detail:
+    extracted:          SUM(CASE WHEN Stage = 'extracted into staging' THEN Rows ELSE 0 END)
+    rejected:           SUM(CASE WHEN Stage = 'rejected to the reject log' THEN Rows ELSE 0 END)
+    removed_duplicates: SUM(CASE WHEN Stage = 'removed as duplicates' THEN Rows ELSE 0 END)
+    loaded:             SUM(CASE WHEN Stage = 'loaded into FactShipment_March' THEN Rows ELSE 0 END)
+  source: load_audit
+  grain:  batch
+  by:     []
+  joins:  LEFT
+  note:   "Denominator is rows EXTRACTED (1,284), not rows loaded (1,200). Duplicates (60) excluded. 24 / 1,284 = 1.8692%."
+  unit:   percent
+  owner:  Data Engineering & Warehouse Ops
+  target: 2.00
+  amber:  2.00
+  red:    5.00

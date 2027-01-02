@@ -1,0 +1,128 @@
+{
+  "grain": "One row per shipment leg dispatched by PakFreight.",
+  "relationships": [
+    [
+      "DateKey",
+      "DimDate",
+      "DateKey",
+      "many-to-one",
+      "single",
+      true
+    ],
+    [
+      "OriginCityKey",
+      "DimCity",
+      "CityKey",
+      "many-to-one",
+      "single",
+      true
+    ],
+    [
+      "DestCityKey",
+      "DimCity",
+      "CityKey",
+      "many-to-one",
+      "single",
+      false
+    ],
+    [
+      "RouteKey",
+      "DimRoute",
+      "RouteKey",
+      "many-to-one",
+      "single",
+      true
+    ],
+    [
+      "ModeKey",
+      "DimMode",
+      "ModeKey",
+      "many-to-one",
+      "single",
+      true
+    ],
+    [
+      "StatusKey",
+      "DimStatus",
+      "StatusKey",
+      "many-to-one",
+      "single",
+      true
+    ]
+  ],
+  "hidden_keys": [
+    "DateKey",
+    "OriginCityKey",
+    "DestCityKey",
+    "RouteKey",
+    "ModeKey",
+    "StatusKey"
+  ],
+  "cards": {
+    "Total Weight (kg)": 578650.0,
+    "Total Freight (PKR)": 4808000.0,
+    "Shipment Legs": 34,
+    "Cost per KG": 8.308995074742937,
+    "Avg Weight per Shipment (kg)": 17019.117647058825
+  },
+  "weight_kg_by_mode_filter": {
+    "Marine": 206500.0,
+    "Rail": 295250.0,
+    "Road": 76900.0
+  },
+  "matrix_province_x_mode_origin": {
+    "Sindh": {
+      "Marine": 169000.0,
+      "Rail": 295250.0,
+      "Road": 20100.0
+    },
+    "Balochistan": {
+      "Marine": 37500.0,
+      "Road": 6600.0
+    },
+    "Punjab": {
+      "Road": 44100.0
+    },
+    "Islamabad ICT": {
+      "Road": 6100.0
+    }
+  },
+  "matrix_province_x_mode_destination": {
+    "Punjab": {
+      "Marine": 119000.0,
+      "Rail": 238000.0,
+      "Road": 31800.0
+    },
+    "Balochistan": {
+      "Marine": 20000.0
+    },
+    "Khyber Pakhtunkhwa": {
+      "Marine": 21000.0,
+      "Rail": 29000.0,
+      "Road": 11900.0
+    },
+    "Sindh": {
+      "Marine": 31000.0,
+      "Rail": 28250.0,
+      "Road": 26700.0
+    },
+    "Islamabad ICT": {
+      "Marine": 15500.0,
+      "Road": 6500.0
+    }
+  },
+  "matrix_province_x_month": {
+    "Sindh": {
+      "February": 484350.0
+    },
+    "Balochistan": {
+      "February": 44100.0
+    },
+    "Punjab": {
+      "February": 44100.0
+    },
+    "Islamabad ICT": {
+      "February": 6100.0
+    }
+  }
+}
